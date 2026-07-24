@@ -1,0 +1,238 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Epilogue:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --em:#064e3b;--em2:#0d7a5f;--gold:#c9a84c;--cream:#f5f0e0;
+    --sidebar-w:220px;--top-h:52px;
+  }
+  .shell{display:flex;height:620px;font-family:'Epilogue',sans-serif;font-size:14px;background:#f0ede4;overflow:hidden;border-radius:12px;border:0.5px solid var(--border)}
+  .sidebar{width:var(--sidebar-w);background:var(--em);display:flex;flex-direction:column;flex-shrink:0}
+  .logo{padding:18px 16px 14px;border-bottom:0.5px solid rgba(255,255,255,.1)}
+  .logo-mark{font-family:'Urbanist',sans-serif;font-size:20px;font-weight:700;color:var(--gold);letter-spacing:-.3px}
+  .logo-sub{font-size:11px;color:rgba(255,255,255,.45);margin-top:1px}
+  .nav{padding:12px 8px;flex:1}
+  .nav-section{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.8px;text-transform:uppercase;padding:8px 8px 4px;margin-top:8px}
+  .nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;color:rgba(255,255,255,.65);font-size:13px;cursor:pointer;transition:background .15s}
+  .nav-item i{font-size:16px;flex-shrink:0}
+  .nav-item.active{background:var(--gold);color:var(--em);font-weight:500}
+  .nav-item:not(.active):hover{background:rgba(255,255,255,.08)}
+  .sidebar-bottom{padding:12px 8px;border-top:0.5px solid rgba(255,255,255,.1)}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:var(--top-h);background:#fff;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}
+  .topbar-left{font-family:'Urbanist',sans-serif;font-size:16px;font-weight:600;color:var(--em)}
+  .topbar-right{display:flex;align-items:center;gap:12px}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--em2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff}
+  .landlord-name{font-size:13px;color:var(--text-secondary)}
+  .content{flex:1;overflow-y:auto;padding:20px}
+  .section-title{font-family:'Urbanist',sans-serif;font-size:13px;font-weight:600;color:var(--em);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+  .kpi{background:#fff;border-radius:10px;padding:14px 16px;border:0.5px solid var(--border)}
+  .kpi-label{font-size:11px;color:var(--text-muted);margin-bottom:6px}
+  .kpi-value{font-family:'Urbanist',sans-serif;font-size:22px;font-weight:700;color:var(--em);line-height:1}
+  .kpi-value.gold{color:var(--gold)}
+  .kpi-value.danger{color:#b91c1c}
+  .kpi-value.success{color:var(--em2)}
+  .kpi-sub{font-size:11px;color:var(--text-muted);margin-top:4px}
+  .kpi2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+  .kpi2{background:var(--em);border-radius:10px;padding:14px 16px}
+  .kpi2-label{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:6px}
+  .kpi2-value{font-family:'Urbanist',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1}
+  .kpi2-value.gold{color:var(--gold)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .card{background:#fff;border-radius:10px;border:0.5px solid var(--border);overflow:hidden}
+  .card-head{padding:12px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .card-head-title{font-family:'Urbanist',sans-serif;font-size:13px;font-weight:600;color:var(--em)}
+  .card-head-link{font-size:12px;color:var(--em2);cursor:pointer}
+  .table{width:100%;border-collapse:collapse}
+  .table th{font-size:11px;color:var(--text-muted);font-weight:500;text-align:left;padding:8px 14px;border-bottom:0.5px solid var(--border);background:#fafaf8}
+  .table td{font-size:12px;padding:9px 14px;border-bottom:0.5px solid var(--border);color:var(--text-primary)}
+  .table tr:last-child td{border-bottom:none}
+  .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+  .badge-paid{background:#dcfce7;color:#166534}
+  .badge-overdue{background:#fee2e2;color:#991b1b}
+  .badge-due{background:#fef3c7;color:#92400e}
+  .badge-partial{background:#e0f2fe;color:#075985}
+  .maint-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:0.5px solid var(--border)}
+  .maint-row:last-child{border-bottom:none}
+  .maint-icon{width:30px;height:30px;border-radius:8px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .maint-icon i{font-size:15px;color:var(--em2)}
+  .maint-body{flex:1;min-width:0}
+  .maint-title{font-size:12px;font-weight:500;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .maint-meta{font-size:11px;color:var(--text-muted);margin-top:1px}
+  .badge-open{background:#fee2e2;color:#991b1b}
+  .badge-inprog{background:#fef3c7;color:#92400e}
+  .badge-done{background:#dcfce7;color:#166534}
+  .pri-high{color:#dc2626}
+  .reminder-row{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:0.5px solid var(--border)}
+  .reminder-row:last-child{border-bottom:none}
+  .reminder-name{font-size:12px;font-weight:500}
+  .reminder-detail{font-size:11px;color:var(--text-muted)}
+  .copy-btn{font-size:11px;color:var(--em2);background:none;border:0.5px solid var(--border-accent,#0d7a5f44);border-radius:5px;padding:3px 8px;cursor:pointer}
+</style>
+<h2 class="sr-only">Rento landlord dashboard showing portfolio KPIs, recent payments, upcoming rent due, maintenance requests, and reminders</h2>
+
+<div class="shell">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">Rento</div>
+      <div class="logo-sub">Property management</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item active"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</div>
+      <div class="nav-item"><i class="ti ti-building" aria-hidden="true"></i>Properties</div>
+      <div class="nav-item"><i class="ti ti-door" aria-hidden="true"></i>Units</div>
+      <div class="nav-item"><i class="ti ti-users" aria-hidden="true"></i>Tenants</div>
+      <div class="nav-item"><i class="ti ti-credit-card" aria-hidden="true"></i>Payments</div>
+      <div class="nav-item"><i class="ti ti-home-off" aria-hidden="true"></i>Vacancies</div>
+      <div class="nav-section">Manage</div>
+      <div class="nav-item"><i class="ti ti-tool" aria-hidden="true"></i>Maintenance</div>
+      <div class="nav-item"><i class="ti ti-bell" aria-hidden="true"></i>Reminders</div>
+      <div class="nav-item"><i class="ti ti-chart-bar" aria-hidden="true"></i>Reports</div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="nav-item"><i class="ti ti-settings" aria-hidden="true"></i>Settings</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">Good morning, James</div>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--text-muted)">Mon 29 Jun 2026</span>
+        <div class="avatar">JM</div>
+        <span class="landlord-name">James Mwangi</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Properties</div>
+          <div class="kpi-value">4</div>
+          <div class="kpi-sub">Across Nairobi</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Total rooms</div>
+          <div class="kpi-value">36</div>
+          <div class="kpi-sub">28 occupied · 8 vacant</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Occupied</div>
+          <div class="kpi-value success">28</div>
+          <div class="kpi-sub">78% occupancy</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Vacant</div>
+          <div class="kpi-value gold">8</div>
+          <div class="kpi-sub">Ready to let</div>
+        </div>
+      </div>
+
+      <div class="kpi2-grid">
+        <div class="kpi2">
+          <div class="kpi2-label">Rent due today</div>
+          <div class="kpi2-value gold">KES 42,000</div>
+        </div>
+        <div class="kpi2" style="background:#7f1d1d">
+          <div class="kpi2-label">Overdue</div>
+          <div class="kpi2-value">KES 116,500</div>
+        </div>
+        <div class="kpi2" style="background:#064e3b">
+          <div class="kpi2-label">Collected this month</div>
+          <div class="kpi2-value" style="color:#6ee7b7">KES 384,000</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Recent payments</span>
+            <span class="card-head-link">View all</span>
+          </div>
+          <table class="table">
+            <thead><tr><th>Tenant</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Grace Omondi</td><td>KES 18,000</td><td>M-Pesa</td><td><span class="badge badge-paid">Paid</span></td></tr>
+              <tr><td>Brian Kariuki</td><td>KES 12,000</td><td>Bank</td><td><span class="badge badge-paid">Paid</span></td></tr>
+              <tr><td>Amina Hassan</td><td>KES 9,500</td><td>Cash</td><td><span class="badge badge-partial">Partial</span></td></tr>
+              <tr><td>Peter Njoroge</td><td>KES 22,000</td><td>M-Pesa</td><td><span class="badge badge-paid">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Upcoming rent due</span>
+            <span class="card-head-link">View all</span>
+          </div>
+          <table class="table">
+            <thead><tr><th>Tenant</th><th>Unit</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>John Otieno</td><td>B-04</td><td>KES 14,000</td><td><span class="badge badge-due">Due</span></td></tr>
+              <tr><td>Lucy Wanjiru</td><td>A-12</td><td>KES 18,000</td><td><span class="badge badge-overdue">Overdue</span></td></tr>
+              <tr><td>David Mutua</td><td>C-07</td><td>KES 10,500</td><td><span class="badge badge-due">Due</span></td></tr>
+              <tr><td>Faith Achieng</td><td>D-02</td><td>KES 16,000</td><td><span class="badge badge-overdue">Overdue</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Recent maintenance</span>
+            <span class="card-head-link">View all</span>
+          </div>
+          <div class="maint-row">
+            <div class="maint-icon"><i class="ti ti-droplet" aria-hidden="true"></i></div>
+            <div class="maint-body">
+              <div class="maint-title">Leaking pipe — Unit A-03</div>
+              <div class="maint-meta">Plumbing · <span class="pri-high">High</span></div>
+            </div>
+            <span class="badge badge-open">Open</span>
+          </div>
+          <div class="maint-row">
+            <div class="maint-icon"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+            <div class="maint-body">
+              <div class="maint-title">Electrical fault — Unit C-11</div>
+              <div class="maint-meta">Electrical · High</div>
+            </div>
+            <span class="badge badge-inprog">In progress</span>
+          </div>
+          <div class="maint-row">
+            <div class="maint-icon"><i class="ti ti-door" aria-hidden="true"></i></div>
+            <div class="maint-body">
+              <div class="maint-title">Broken door lock — Unit B-08</div>
+              <div class="maint-meta">Security · Medium</div>
+            </div>
+            <span class="badge badge-done">Done</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-head-title">Reminders</span>
+            <span class="card-head-link">Send all</span>
+          </div>
+          <div class="reminder-row">
+            <div><div class="reminder-name">Lucy Wanjiru</div><div class="reminder-detail">KES 18,000 · 4 days overdue · A-12</div></div>
+            <button class="copy-btn"><i class="ti ti-copy" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Copy</button>
+          </div>
+          <div class="reminder-row">
+            <div><div class="reminder-name">Faith Achieng</div><div class="reminder-detail">KES 16,000 · 2 days overdue · D-02</div></div>
+            <button class="copy-btn"><i class="ti ti-copy" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Copy</button>
+          </div>
+          <div class="reminder-row">
+            <div><div class="reminder-name">John Otieno</div><div class="reminder-detail">KES 14,000 · due today · B-04</div></div>
+            <button class="copy-btn"><i class="ti ti-copy" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Copy</button>
+          </div>
+          <div class="reminder-row">
+            <div><div class="reminder-name">David Mutua</div><div class="reminder-detail">KES 10,500 · due today · C-07</div></div>
+            <button class="copy-btn"><i class="ti ti-copy" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
